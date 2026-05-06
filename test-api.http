@@ -1,0 +1,63 @@
+### Portfolio Backend API Tests
+### You can use the "REST Client" extension in VS Code to run these requests directly.
+
+# 1. SIGNUP
+POST http://localhost:8000/api/auth/v1/signup
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test-activity@gmail.com",
+  "password": "strongPassword123"
+}
+
+###
+
+# 2. LOGIN (Copy the accessToken from the response of this request)
+POST http://localhost:8000/api/auth/v1/login
+Content-Type: application/json
+
+{
+  "email": "test-activity@gmail.com",
+  "password": "strongPassword123"
+}
+
+###
+
+# 3. CREATE A TASK
+# IMPORTANT: Replace <YOUR_ACCESS_TOKEN> with the token from the Login request
+POST http://localhost:8000/api/task
+Content-Type: application/json
+Authorization: Bearer <YOUR_ACCESS_TOKEN>
+
+{
+  "title": "My First Backend Task",
+  "description": "Learning how to build Express APIs",
+  "status": "PENDING"
+}
+
+###
+
+# 4. GET ALL TASKS
+# IMPORTANT: Replace <YOUR_ACCESS_TOKEN> with the token from the Login request
+GET http://localhost:8000/api/task
+Authorization: Bearer <YOUR_ACCESS_TOKEN>
+
+###
+
+# 5. UPDATE A TASK
+# Replace <YOUR_ACCESS_TOKEN> and <TASK_ID> with the ID from the GET request
+PATCH http://localhost:8000/api/task/<TASK_ID>
+Content-Type: application/json
+Authorization: Bearer <YOUR_ACCESS_TOKEN>
+
+{
+  "status": "COMPLETED"
+}
+
+###
+
+# 6. DELETE A TASK
+# Replace <YOUR_ACCESS_TOKEN> and <TASK_ID>
+DELETE http://localhost:8000/api/task/<TASK_ID>
+Authorization: Bearer <YOUR_ACCESS_TOKEN>
