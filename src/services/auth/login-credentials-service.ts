@@ -8,7 +8,7 @@ export async function LoginCredentialsService(email: string, password: string) {
     const tokenRepository = new TokenRepository();
 
   try {
-    // Validate User Credentials
+    
     const user = await userRepository.findByEmail(email);
     if (!user || !user.password || !verifyPassword(password, user.password)) {
       return { code: 400, status: "error", message: "Invalid Credentials" };
@@ -18,15 +18,13 @@ export async function LoginCredentialsService(email: string, password: string) {
       return { code: 403, status: "error", message: "Please verify your email first" };
     }
 
-    // Generate Tokens
     const accessToken = signAccessToken(user.id, user.role, TokenExpiry.ACCESS_TOKEN_EXPIRES);
     const refreshToken = signRefreshToken(user.id, user.role, TokenExpiry.REFRESH_TOKEN_EXPIRES);
 
-    // Save Refresh Token to DB for tracking/rotation
     await tokenRepository.createRefreshToken({
       userId: user.id,
       token: refreshToken,
-      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), 
     });
 
     return {
@@ -53,3 +51,4 @@ export async function LoginCredentialsService(email: string, password: string) {
     return { code: 500, status: "error", message: "Unable to login account" };
   }
 }
+

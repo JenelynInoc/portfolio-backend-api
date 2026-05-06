@@ -38,7 +38,6 @@ export class TokenRepository {
     });
   }
 
-
   async findActiveEmailVerificationToken(token: string): Promise<Token | null> {
     return prisma.token.findFirst({
       where: {
@@ -76,3 +75,4 @@ export class TokenRepository {
     });
   }
 }
+

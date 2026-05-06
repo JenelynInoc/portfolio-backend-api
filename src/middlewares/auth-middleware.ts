@@ -1,19 +1,11 @@
-/*
-  Middleware Logic:
-  1. Expect every authenticated request to send `Authorization: Bearer <accessToken>`.
-  2. If the token is valid, attach its payload to `req.user` and continue.
-  3. If it is missing or invalid, respond with 401 so the client can initiate a refresh using the dedicated endpoint.
-*/
-
 import { NextFunction, Request, Response } from "express";
 import { verifyAccessToken, JwtPayload } from "@/lib/jwt";
 
 export class AuthMiddleware {
   public execute = async (req: Request, res: Response, next: NextFunction) => {
-    // 1. Try to get token from Authorization Header
+    
     let accessToken = this.extractBearerToken(req.headers.authorization);
 
-    // 2. Fallback to Cookies (for Web applications)
     if (!accessToken && req.cookies) {
       accessToken = req.cookies.accessToken;
     }
@@ -38,3 +30,4 @@ export class AuthMiddleware {
     return token.trim();
   }
 }
+

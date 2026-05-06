@@ -4,10 +4,6 @@ import { JwtPayload } from "@/lib/jwt";
 
 type AuthenticatedRequest = Request & { user?: JwtPayload };
 
-/**
- * Middleware to check if the authenticated user has one of the required roles.
- * @param roles Array of allowed roles
- */
 export const permittedRole = (roles: Role[]) => {
   return (req: Request, res: Response, next: NextFunction) => {
     const authReq = req as AuthenticatedRequest;
@@ -30,3 +26,4 @@ export const permittedRole = (roles: Role[]) => {
     return next();
   };
 };
+

@@ -10,29 +10,25 @@ export async function ResendEmailVerificationService(email: string) {
   const tokenRepository = new TokenRepository();
 
   try {
-    // Check if User is found
+    
     const user = await userRepository.findByEmail(email);
     if (!user) {
       return { code: 404, status: "error", message: "User not found" };
     }
 
-    // Check if Email is verified already
     if (user.emailVerified) {
       return { code: 200, status: "success", message: "Email already verified" };
     }
 
-    // Check the Previous Email Verification Token
     const previousToken = await tokenRepository.findLatestEmailVerificationTokenByUser(user.id);
     if (!previousToken) {
       return { code: 400, status: "error", message: "No verification token available to resend" };
     }
 
-    // Check if the token is already consumed
     if (previousToken.consumedAt) {
       return { code: 400, status: "error", message: "Verification link already used" };
     }
 
-    // Check if there's still valid token
     if (previousToken.expiresAt.getTime() > Date.now()) {
       return { code: 400, status: "error", message: "Current verification link is still valid" };
     }
@@ -67,3 +63,4 @@ export async function ResendEmailVerificationService(email: string) {
     return { code: 500, status: "error", message: "Unable to resend verification email" };
   }
 }
+

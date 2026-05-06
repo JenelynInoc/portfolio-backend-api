@@ -5,3 +5,4 @@ export const resendVerificationSchema = z.object({
     email: z.email("Invalid email format"),
   }),
 });
+

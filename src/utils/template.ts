@@ -12,3 +12,4 @@ export function renderTemplate(templatePath: string, vars: Record<string, string
   }
   return html;
 }
+

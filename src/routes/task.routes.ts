@@ -7,7 +7,6 @@ import { createTaskSchema, updateTaskSchema, getTaskParamsSchema } from '@/schem
 const router = Router();
 const authMiddleware = new AuthMiddleware();
 
-// All task routes require authentication
 router.use(authMiddleware.execute);
 
 router.post('/', validateSchema(createTaskSchema), taskController.createTask);
@@ -17,3 +16,4 @@ router.patch('/:id', validateSchema(updateTaskSchema), taskController.updateTask
 router.delete('/:id', validateSchema(getTaskParamsSchema), taskController.deleteTask);
 
 export default router;
+

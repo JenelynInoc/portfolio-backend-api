@@ -6,7 +6,6 @@ import routes from '@/routes';
 
 const app = express();
 
-// --- Core Middleware ---
 app.use(cors({
   origin: ENV.FRONTEND_URL,
   credentials: true
@@ -16,7 +15,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// --- Simple Health Check ---
 app.get('/', (req: Request, res: Response) => {
   res.status(200).json({
     status: 'success',
@@ -26,10 +24,8 @@ app.get('/', (req: Request, res: Response) => {
   });
 });
 
-// --- Routes Folder Prepared ---
 app.use('/api', routes);
 
-// --- 404 Handler ---
 app.use((req: Request, res: Response) => {
   res.status(404).json({
     status: 'error',
@@ -37,7 +33,6 @@ app.use((req: Request, res: Response) => {
   });
 });
 
-// --- Global Error Handler ---
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error('🔥 Global Error Hook:', err.message);
   
@@ -50,3 +45,4 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
 });
 
 export default app;
+

@@ -26,13 +26,14 @@ export class TaskService {
   }
 
   static async updateTask(taskId: string, userId: string, data: any) {
-    const task = await this.getTaskById(taskId, userId); // Validates existence and ownership
+    const task = await this.getTaskById(taskId, userId); 
     return await TaskRepository.update(task.id, data);
   }
 
   static async deleteTask(taskId: string, userId: string) {
-    const task = await this.getTaskById(taskId, userId); // Validates existence and ownership
+    const task = await this.getTaskById(taskId, userId); 
     await TaskRepository.delete(task.id);
     return null;
   }
 }
+

@@ -4,10 +4,9 @@ import taskRoutes from "@/routes/task.routes";
 
 const router = Router();
 
-// Auth Endpoints
 router.use("/auth", authRoutes);
 
-// Task Endpoints
 router.use("/task", taskRoutes);
 
 export default router;
+

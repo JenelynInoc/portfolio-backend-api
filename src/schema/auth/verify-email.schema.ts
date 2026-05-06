@@ -5,3 +5,4 @@ export const verifyEmailSchema = z.object({
     token: z.string().uuid("Invalid verification token format"),
   }),
 });
+

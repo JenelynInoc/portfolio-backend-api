@@ -16,3 +16,4 @@ export const successResponse = (res: Response, statusCode: number, message: stri
     ...(data && { data }),
   });
 };
+

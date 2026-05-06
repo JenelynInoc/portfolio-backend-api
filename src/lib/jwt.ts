@@ -36,7 +36,6 @@ export function verifyRefreshToken(token: string): JwtPayload | null {
   }
 }
 
-
 export function toMilliseconds(duration?: string | number) {
   if (duration === undefined) return undefined;
   if (typeof duration === "number") {
@@ -62,3 +61,4 @@ export function toMilliseconds(duration?: string | number) {
       return undefined;
   }
 }
+
